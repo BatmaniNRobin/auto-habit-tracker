@@ -10,4 +10,5 @@
 - 2026-12-24 (T6): Wrapped generation is a pure function over the event log. Deterministic tests inject `generatedAt`; the HTTP endpoint uses normal wall-clock generation time. This keeps annual logic reproducible while preserving the shared snapshot field.
 - 2026-12-24 (T6): The first Wrapped slice evaluates the full calendar year with the reference rule set. Habit-start-aware consistency and archived immutable recap rows are deliberately deferred to the persistence/story-UI task.
 - 2026-12-24 (T6): Reading minutes are attributed to the session start hour for the peak-hour card. This is a simple deterministic approximation and is documented before any UI depends on it.
+- 2026-12-24 (T6): Wrapped pairing reads the full event log rather than only same-year raw events so a reading session may start in the prior logical year and count minutes on its stop day in the recap year.
 

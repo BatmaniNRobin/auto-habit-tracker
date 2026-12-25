@@ -1,7 +1,7 @@
 import type { HabitEvent } from './events.js';
 import { pairReadingEvents } from './reading.js';
 import { evaluateHabitDays, type HabitRule } from './rules.js';
-import { addDays, DEFAULT_TIMEZONE, localDateTimeParts } from './time.js';
+import { addDays, DEFAULT_TIMEZONE, localDateTimeParts, logicalDay } from './time.js';
 
 export type RecapJson = string | number | boolean | null | RecapJson[] | { [key: string]: RecapJson };
 
@@ -162,8 +162,11 @@ function comeback(rows: { habitId: string; day: string; met: boolean }[]) {
   return best;
 }
 
-function readingStats(events: HabitEvent[], timezone: string, now: Date) {
-  const sessions = pairReadingEvents(events, now).sessions;
+function readingStats(events: HabitEvent[], timezone: string, now: Date, year: number) {
+  const yearPrefix = `${year}-`;
+  const sessions = pairReadingEvents(events, now).sessions.filter(
+    (session) => logicalDay(session.stopTs, timezone).startsWith(yearPrefix),
+  );
   const minutesByHour = new Map<number, number>();
   let minutes = 0;
   for (const session of sessions) {
@@ -221,7 +224,7 @@ export function recap(events: HabitEvent[], year: number, options: RecapOptions 
   const now = options.now ?? new Date(Date.UTC(year, 11, 31, 23, 59, 59));
   const yearPrefix = `${year}-`;
   const yearEvents = events.filter((event) => event.day.startsWith(yearPrefix));
-  const rows = evaluateHabitDays(yearEvents, rules, `${year}-01-01`, `${year}-12-31`, {
+  const rows = evaluateHabitDays(events, rules, `${year}-01-01`, `${year}-12-31`, {
     timezone,
     now,
     variables: { reading_minutes: options.readingMinutesTarget ?? 30 },
@@ -238,7 +241,7 @@ export function recap(events: HabitEvent[], year: number, options: RecapOptions 
   const month = bestMonth(rows);
   const worstWeek = toughestWeek(rows);
   const comebackRow = comeback(rows);
-  const reading = readingStats(yearEvents, timezone, now);
+  const reading = readingStats(events, timezone, now, year);
   const booksFinished = yearEvents.filter((event) => event.type === 'finished_book').length;
   const external = externalStats(yearEvents);
   const externalTotal = Object.values(external).reduce((total, count) => total + count, 0);

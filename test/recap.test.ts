@@ -86,6 +86,19 @@ describe('annual Wrapped recap', () => {
     expect(JSON.stringify(snapshot)).not.toContain('2024-12-31');
   });
 
+  it('counts a reading session that starts in the prior year and stops in the recap year', () => {
+    const crossYear = [
+      event('reading_start', '2025-01-01T08:30:00.000Z'),
+      event('reading_stop', '2025-01-01T10:00:00.000Z'),
+    ];
+    const snapshot = recap(crossYear, 2025, {
+      generatedAt: '2026-01-01T05:00:00.000Z',
+      rules,
+      now: new Date('2026-01-01T00:00:00.000Z'),
+    });
+    expect(card(snapshot, 'reading')).toMatchObject({ value: 1.5, details: { minutes: 90, sessionCount: 1 } });
+  });
+
   it('validates the year', () => {
     expect(() => recap([], 0)).toThrow(/year/);
   });
