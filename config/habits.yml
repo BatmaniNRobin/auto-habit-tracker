@@ -1,0 +1,12 @@
+- id: brushed
+  when: exists(type=brush, win=morning) and exists(type=brush, win=evening)
+  partial: windows_met / 2
+- id: flossed
+  when: exists(type=floss)
+- id: vitamins
+  when: exists(type=vitamins)
+- id: read
+  when: sum(payload.minutes, type=reading) >= $reading_minutes
+  grace_days: 0
+- id: studied_spanish
+  when: count(source=polyglot, type=review) >= 20
