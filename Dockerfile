@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
+COPY config ./config
 RUN npm run build && npm prune --omit=dev
 
 FROM node:22-alpine
@@ -19,6 +20,7 @@ RUN apk upgrade --no-cache \
 COPY package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/config ./config
 USER node
 EXPOSE 3000
 CMD ["node", "dist/index.js"]
