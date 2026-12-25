@@ -1,6 +1,6 @@
 # auto-habit-tracker (habit-hub)
 
-Self-hosted Habit Hub and Voice Router. This repository currently contains the Wave 1 foundation: an idempotent event store, logical-day time handling, reading-session pairing, declarative YAML habit rules, and streak/weekly-consistency calculations. Later tasks add the ingestion API, adapters, voice router, dashboards, Wrapped recap, and wall board.
+Self-hosted Habit Hub and Voice Router. This repository currently contains the Wave 1 foundation: an idempotent event store, logical-day time handling, reading-session pairing, declarative YAML habit rules, and streak/weekly-consistency calculations. Later tasks add the ingestion API, adapters, voice router, dashboards, the Wrapped story UI, and wall board. Wave 2 has started the deterministic Wrapped recap snapshot core.
 
 ## Quick start
 
@@ -38,6 +38,12 @@ const days = store.evaluateAndStore(rules, '2025-01-15', '2025-01-15', {
 `config/habits.yml` is the reference rule set from the shared schema. The expression evaluator supports `exists`, `count`, `sum`, `and`/`or`/`not`, comparisons, arithmetic, event filters such as `type=brush`, and parameters such as `$reading_minutes`. Evaluation upserts one row per habit and logical day into `habit_days`, so repeated evaluation is idempotent.
 
 Reading `reading_start` and `reading_stop` actions are paired without mutating the raw event log. A repeated start does not reset the active start; a stop without a start contributes no minutes; a start open longer than three hours is discarded. Completed session minutes are counted on the stop event's logical day in v1. `src/stats.ts` provides current/longest streaks with optional grace-day bridging and weekly consistency output.
+
+## Wrapped recap core
+
+`GET /recap/:year` returns the versioned annual snapshot shape (`year`, `logic_version`, `generated_at`, `cards`). The pure `recap(events, year, options)` function in `src/recap.ts` derives cards for consistency, longest streak, best month, toughest week, comeback, reading hours/peak hour, books finished, cross-source totals, and a deterministic playful archetype. For a fixed `generatedAt`, output is deterministic and deeply frozen; callers persisting a past year should store the exact snapshot rather than recomputing it.
+
+The story-mode UI, PNG export, static archive, and optional LLM captions remain follow-up work. No raw event streams are sent to an LLM in this implementation.
 
 ## Verify
 

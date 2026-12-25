@@ -10,8 +10,9 @@ The service scaffold remains a small Hono application with `/healthz`, strict Ty
 - `src/reading.ts`: pure reading start/stop pairing and edge-case reporting.
 - `src/rules.ts`: YAML rule loading, a safe expression evaluator, logical-day evaluation, and derived reading-minute events.
 - `src/stats.ts`: streaks with grace-day bridging and weekly consistency summaries.
+- `src/recap.ts`: pure annual Wrapped snapshot generation and stable card ordering.
 
-The ingestion API is deliberately not implemented in T1. T2 will authenticate and validate `POST /events`, call `SQLiteEventStore.insertEvent`, evaluate affected days, and document n8n/Siri forwarding.
+The ingestion API is deliberately not implemented in T1. T2 will authenticate and validate `POST /events`, call `SQLiteEventStore.insertEvent`, evaluate affected days, and document n8n/Siri forwarding. Wave 2 T6 has added `GET /recap/:year`; it reads the event log but does not yet persist immutable recap rows or render the story UI.
 
 ## Data model
 
