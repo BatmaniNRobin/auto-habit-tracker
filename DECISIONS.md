@@ -1,5 +1,6 @@
 # Decisions
 
+- 2026-12-25: Node.js 26 is the current runtime baseline; earlier Node.js 22 engine and dependency constraints in this log are historical and superseded by the current engine range.
 - 2026-12-24: Initial orchestrator scaffold uses Node.js 22, Hono, strict TypeScript, Vitest, Docker, and GitHub Actions as required by the build guide.
 - 2026-12-24 (T1): SQLite is the tested reference store for this task because it is embedded and keeps tests network-free. The schema and semantics mirror the shared Postgres contract, but the Postgres default adapter remains a required follow-up before production ingestion. This deviation is intentional to keep T1 small.
 - 2026-12-24 (T1): `node:sqlite` requires Node 22.13+ for unflagged use, so the engine range is `>=22.13 <23`.

@@ -1,7 +1,9 @@
 services:
   app:
     build: .
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
     environment:
       PORT: 3000
       TZ: ${TZ:-America/New_York}
