@@ -20,7 +20,7 @@ The SQLite schema mirrors the shared event contract. SQLite stores timestamps as
 
 ## Direction
 
-- API: Hono on Node.js 22.
+- API: Hono on Node.js 26.
 - Data and scheduling: project-specific modules added behind small, testable boundaries.
 - UI: mobile-first Vite React PWA where required by the spec.
 - External systems: represented by environment-driven clients and local mocks under `mocks/`; tests must not use the network.

@@ -4,7 +4,7 @@ Self-hosted Habit Hub and Voice Router. This repository currently contains the W
 
 ## Quick start
 
-Requires Node.js 22.13 or newer (but below 23) because the SQLite event store uses the unflagged built-in `node:sqlite` module.
+Requires Node.js 26.x. The SQLite event store uses the built-in `node:sqlite` module.
 
 ```bash
 cp .env.example .env
