@@ -1,5 +1,9 @@
 # auto-habit-tracker (habit-hub)
 
+
+> [!WARNING]
+> **Deprecated.** This project has been consolidated into **[household-hub](https://github.com/BatmaniNRobin/household-hub)**, a single modular monolith combining habits, consumables, warranties, print ledger, and pet health tracking. This repository is archived and no longer maintained; all new issues and feature requests belong in household-hub. Legacy databases can be migrated with household-hub's `npm run import:legacy` importer.
+
 Self-hosted Habit Hub and Voice Router. This repository currently contains the Wave 1 foundation: an idempotent event store, logical-day time handling, reading-session pairing, declarative YAML habit rules, and streak/weekly-consistency calculations. Later tasks add the ingestion API, adapters, voice router, dashboards, the Wrapped story UI, and wall board. Wave 2 has started the deterministic Wrapped recap snapshot core.
 
 ## Quick start
